@@ -11,7 +11,7 @@ assets/fonts/*.woff2   (Inter, Space Grotesk, JetBrains Mono — licence OFL)
 
 ## À compléter avant la mise en ligne
 
-Tout ce qui est entre crochets `[...]` dans `index.html` : lien GitHub de Printer Monitor, stack, nombre de LAN et de joueurs, e-mail, liens GitHub / stream / CV, associations, dates des notes, mois du bloc /now.
+Les textes sont dans `index.html`. Le CV publié (sans numéro de téléphone) est dans `assets/cv/`.
 
 Pour remplacer un cadre « [Capture...] » par une image :
 
