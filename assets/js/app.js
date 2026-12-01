@@ -227,6 +227,24 @@
   show(location.hash.slice(1), { silent: true });
 
   /* ====================================================================
+     AVATAR : suit la souris, saute au clic
+     ==================================================================== */
+  var holo = document.getElementById('holo');
+  if (holo && !reduceMotion) {
+    window.addEventListener('pointermove', function (e) {
+      var r = holo.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / window.innerWidth;
+      var dy = (e.clientY - (r.top + r.height / 2)) / window.innerHeight;
+      holo.style.setProperty('--ry', (dx * 18).toFixed(2) + 'deg');
+      holo.style.setProperty('--rx', (-dy * 8).toFixed(2) + 'deg');
+    });
+    holo.addEventListener('click', function () {
+      holo.classList.remove('is-hop'); void holo.offsetWidth; holo.classList.add('is-hop');
+      blip(520, 0.12, 'square', 0.05, 1040);
+    });
+  }
+
+  /* ====================================================================
      DÉMARRAGE
      ==================================================================== */
   var boot = document.getElementById('boot');
