@@ -63,12 +63,12 @@
       start: function () {
         if (!el) {
           el = new Audio();
-          el.src = el.canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/audio/protocole_nocturne.ogg' : 'assets/audio/protocole_nocturne.mp3';
+          el.src = el.canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/audio/musique.ogg' : 'assets/audio/musique.mp3';
           el.loop = true; el.preload = 'auto';
         }
         el.volume = 0;
         var p = el.play(); if (p && p.catch) p.catch(function () { musicOn = false; syncButtons(); });
-        fade(0.45);
+        fade(0.25);
       },
       stop: function () { if (el) fade(0, function () { el.pause(); }); }
     };
