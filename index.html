@@ -3,330 +3,346 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Paolo · pdsp.fr — technicien systèmes &amp; réseaux, admin sys et maker</title>
-  <meta name="description" content="Portfolio de Paolo, technicien supérieur systèmes et réseaux : Printer Monitor, refonte de minefold.fr, homelab et serveurs, LAN parties, impression 3D et défense des animaux.">
-  <meta name="theme-color" content="#17120F">
+  <title>Paolo · pdsp.fr — technicien supérieur systèmes &amp; réseaux</title>
+  <meta name="description" content="Portfolio professionnel de Paolo, technicien supérieur systèmes et réseaux : support informatique, administration de serveurs Linux et Windows, infrastructure auto-hébergée, projets web et CV.">
+  <meta name="theme-color" content="#0B0A10">
   <link rel="canonical" href="https://pdsp.fr/">
 
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://pdsp.fr/">
-  <meta property="og:title" content="Paolo · pdsp.fr">
-  <meta property="og:description" content="Je code, j'héberge, j'imprime en 3D et j'organise des LAN.">
+  <meta property="og:title" content="Paolo · Technicien systèmes &amp; réseaux">
+  <meta property="og:description" content="Portfolio : support, administration systèmes et réseaux, infrastructure auto-hébergée, projets web.">
   <meta property="og:image" content="https://pdsp.fr/assets/img/og.jpg">
   <meta property="og:locale" content="fr_FR">
 
-  <link rel="preload" href="assets/fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/avatar-cutout.webp" as="image">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
 </head>
-<body>
+<body class="no-js">
+<script>document.body.classList.replace('no-js','js');</script>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="logo" href="/">pdsp<span>.fr</span></a>
-    <nav class="site-nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#projets">Projets</a></li>
-        <li><a href="#infra">Infra</a></li>
-        <li><a href="#lab">Lab</a></li>
-        <li><a href="#animaux">Animaux</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
+<!-- Écran de démarrage (purement décoratif, ignoré si animations réduites) -->
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot__inner">
+    <p class="boot__line">PDSP://SYS <span>v2.0</span></p>
+    <p class="boot__line">Connexion au profil<span class="boot__dots"></span></p>
+    <div class="boot__bar"><i></i></div>
   </div>
+</div>
+
+<div class="fx-grid" aria-hidden="true"></div>
+<div class="fx-scan" aria-hidden="true"></div>
+
+<header class="hud">
+  <div class="hud__top">
+    <a class="brand" href="#profil" data-tab-link="profil">
+      <span class="brand__mark">PDSP</span><span class="brand__sep">//</span><span class="brand__sub">Paolo</span>
+    </a>
+    <div class="audio" role="group" aria-label="Audio">
+      <button class="toggle" type="button" id="sfx-toggle" aria-pressed="false">
+        <span class="toggle__led" aria-hidden="true"></span>Effets
+      </button>
+      <button class="toggle" type="button" id="music-toggle" aria-pressed="false">
+        <span class="toggle__led" aria-hidden="true"></span>Musique
+      </button>
+    </div>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <ul role="tablist">
+      <li role="presentation"><a role="tab" id="tab-profil" href="#profil" aria-controls="profil" data-tab-link="profil">Profil</a></li>
+      <li role="presentation"><a role="tab" id="tab-projets" href="#projets" aria-controls="projets" data-tab-link="projets">Projets</a></li>
+      <li role="presentation"><a role="tab" id="tab-infra" href="#infra" aria-controls="infra" data-tab-link="infra">Infra</a></li>
+      <li role="presentation"><a role="tab" id="tab-lab" href="#lab" aria-controls="lab" data-tab-link="lab">Atelier</a></li>
+      <li role="presentation"><a role="tab" id="tab-journal" href="#journal" aria-controls="journal" data-tab-link="journal">Journal</a></li>
+      <li role="presentation"><a role="tab" id="tab-engagement" href="#engagement" aria-controls="engagement" data-tab-link="engagement">Engagement</a></li>
+      <li role="presentation"><a role="tab" id="tab-contact" href="#contact" aria-controls="contact" data-tab-link="contact">Contact</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main id="contenu">
 
-  <!-- ===== Accueil ===== -->
-  <div class="wrap hero">
-    <div class="hero__text">
-      <p class="kicker">~/paolo $ whoami</p>
-      <h1>Je code, j'héberge,<br>j'imprime en 3D et<br>j'organise des LAN.</h1>
-      <p class="hero__lead">Paolo, technicien supérieur systèmes &amp; réseaux. Au boulot je fais du support et de l'admin ; à côté, je développe mes outils, je fais tourner mes propres serveurs et je préside l'association Minefold.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="#projets">Voir les projets</a>
-        <a class="btn" href="assets/cv/CV_Paolo_Dos_Santos_Pinto.pdf">Mon CV (PDF)</a>
-      </div>
-    </div>
+  <!-- ===================== PROFIL ===================== -->
+  <section class="panel panel--profil" id="profil" role="tabpanel" aria-labelledby="tab-profil">
+    <h1 class="sr-only">Paolo, technicien supérieur systèmes et réseaux</h1>
 
-    <div class="hero__side">
-      <figure class="portrait">
-        <div class="portrait__frame">
-          <img src="assets/img/avatar.webp" width="640" height="640" alt="Avatar de Paolo : loup brun et blanc aux yeux bleus, sourire en coin">
-        </div>
-        <figcaption>Art : Kittens Paw Creations</figcaption>
-      </figure>
-
-      <aside class="card now" aria-labelledby="now-titre">
-        <p class="now__label" id="now-titre">/now · novembre 2026</p>
-        <ul>
-          <li>Monter un assistant IA local avec Hermes sur mon homelab</li>
-          <li>Devlog de mon jeu vidéo</li>
-          <li>Projet musical en cours</li>
-          <li>Étude d'une install solaire + éolien à la maison</li>
+    <div class="profil">
+      <!-- Colonne gauche : compétences -->
+      <div class="profil__col">
+        <h2 class="label" data-decode>Compétences</h2>
+        <ul class="attrs">
+          <li class="attr">
+            <span class="attr__code">01</span>
+            <div>
+              <h3>Systèmes &amp; réseaux</h3>
+              <p>Windows Server, Active Directory, LAN, VLAN, DHCP, DNS, firewall, déploiement de masters</p>
+            </div>
+          </li>
+          <li class="attr">
+            <span class="attr__code">02</span>
+            <div>
+              <h3>Support &amp; matériel</h3>
+              <p>Diagnostic d'incidents, intervention matériel, moyens d'impression, câblage d'armoires</p>
+            </div>
+          </li>
+          <li class="attr">
+            <span class="attr__code">03</span>
+            <div>
+              <h3>Web &amp; Linux</h3>
+              <p>Ubuntu Server, nginx, PHP, Laravel, Azure, Docker</p>
+            </div>
+          </li>
+          <li class="attr">
+            <span class="attr__code">04</span>
+            <div>
+              <h3>Événements &amp; diffusion</h3>
+              <p>Installation réseau d'événements, WebTV, streaming</p>
+            </div>
+          </li>
+          <li class="attr">
+            <span class="attr__code">05</span>
+            <div>
+              <h3>Fabrication</h3>
+              <p>Impression 3D, couture, prise de son</p>
+            </div>
+          </li>
         </ul>
-      </aside>
-    </div>
-  </div>
-
-  <!-- ===== Projets ===== -->
-  <section id="projets" class="section" aria-labelledby="projets-titre">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="projets-titre">Projets</h2>
-        <a class="more" href="https://github.com/PaoloDSP">Tout sur GitHub →</a>
       </div>
 
-      <div class="grid-projects">
-        <article class="card project">
-          <div class="project__media" aria-hidden="true">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/><path d="M17 12h.01"/></svg>
-          </div>
-          <div class="project__body">
-            <p class="project__tag">LOGICIEL · OPEN SOURCE</p>
-            <h3><a href="https://github.com/PaoloDSP/PrinterMonitor">Printer Monitor</a></h3>
-            <p>Application de bureau pour surveiller un parc d'imprimantes, née de mon quotidien de technicien sur les moyens d'impression.</p>
-            <ul class="chips" aria-label="Liens">
-              <li>GitHub</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="project__media" aria-hidden="true">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.01M9 6.5h.01"/><path d="M7 13h6M7 16h10"/></svg>
-          </div>
-          <div class="project__body">
-            <p class="project__tag">ÉTUDE DE CAS · WEB</p>
-            <h3><a href="https://minefold.fr">Refonte de minefold.fr</a></h3>
-            <p>Le site de l'association Minefold, passé de WordPress à Laravel : WebTV, programmes, événements et billetterie.</p>
-            <ul class="chips" aria-label="Technologies">
-              <li>Laravel</li>
-              <li>Filament</li>
-              <li>nginx</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="card project">
-          <div class="project__media" aria-hidden="true">
-            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v10M5 17v-3h14v3"/></svg>
-          </div>
-          <div class="project__body">
-            <p class="project__tag">ÉVÉNEMENTS · RÉSEAU</p>
-            <h3>LAN parties Minefold</h3>
-            <p>Organisation, logistique et réseau : le matériel, l'installation le jour J et les galères résolues en direct.</p>
-            <ul class="chips" aria-label="Domaines">
-              <li>Réseau</li>
-              <li>Orga</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Infra ===== -->
-  <section id="infra" class="section section--alt" aria-labelledby="infra-titre">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <p class="kicker">CE SITE TOURNE SUR…</p>
-          <h2 id="infra-titre" style="margin-top: 12px">Mon infra</h2>
-          <p class="muted">Des serveurs que j'administre moi-même, du cloud jusqu'au homelab, avec des services sous Docker.</p>
+      <!-- Centre : avatar -->
+      <div class="profil__center">
+        <div class="holo">
+          <div class="holo__ring" aria-hidden="true"></div>
+          <div class="holo__ring holo__ring--2" aria-hidden="true"></div>
+          <div class="holo__floor" aria-hidden="true"></div>
+          <img class="holo__avatar" src="assets/img/avatar-cutout.webp" width="760" height="800" alt="Avatar de Paolo : loup brun et blanc aux yeux bleus, sourire en coin, chemise violette">
+          <div class="holo__scan" aria-hidden="true"></div>
+        </div>
+        <div class="ident">
+          <p class="ident__name glitch" data-text="PAOLO">PAOLO</p>
+          <p class="ident__role">Technicien supérieur systèmes &amp; réseaux</p>
+          <p class="credit">Art : Kittens Paw Creations</p>
         </div>
       </div>
 
-      <div class="grid-infra">
-        <article class="card server">
-          <p class="server__where">CLOUD · AZURE</p>
-          <h3>VM web</h3>
-          <dl class="spec">
-            <div><dt>rôle</dt><dd>serveurs web</dd></div>
-            <div><dt>os</dt><dd>Ubuntu 22.04</dd></div>
-            <div><dt>stack</dt><dd>nginx + PHP 8.5</dd></div>
-            <div><dt>sites</dt><dd>pdsp.fr · minefold.fr</dd></div>
-          </dl>
-        </article>
+      <!-- Colonne droite : dossier -->
+      <div class="profil__col">
+        <h2 class="label" data-decode>Dossier</h2>
+        <dl class="dossier">
+          <div><dt>Identifiant</dt><dd>PDSP</dd></div>
+          <div><dt>Poste</dt><dd>Support de proximité, environnement industriel</dd></div>
+          <div><dt>Association</dt><dd>Président de Minefold</dd></div>
+          <div><dt>Infra</dt><dd>Cloud, dédié &amp; homelab</dd></div>
+        </dl>
 
-        <article class="card server">
-          <p class="server__where">DÉDIÉ · OVH</p>
-          <h3>Serveur de jeux &amp; WebTV</h3>
-          <dl class="spec">
-            <div><dt>rôle</dt><dd>serveurs de jeux</dd></div>
-            <div><dt>diffusion</dt><dd>WebTV Minefold 24/7</dd></div>
-            <div><dt>outil</dt><dd>ffplayout → Twitch</dd></div>
-          </dl>
-        </article>
+        <h2 class="label" data-decode>En cours</h2>
+        <ul class="now">
+          <li>Assistant IA local avec Hermes sur le homelab</li>
+          <li>Projet de développement personnel</li>
+          <li>Projet musical</li>
+          <li>Étude d'une installation solaire + éolien</li>
+        </ul>
 
-        <article class="card server">
-          <p class="server__where">MAISON · HOMELAB</p>
-          <h3>2 serveurs + Docker</h3>
-          <dl class="spec">
-            <div><dt>serveur 1</dt><dd>IA locale (Hermes) · en cours</dd></div>
-            <div><dt>serveur 2</dt><dd>WebTV</dd></div>
-            <div><dt>streaming</dt><dd>Jellyfin</dd></div>
-            <div><dt>réseau</dt><dd>Pi-hole (anti-pub)</dd></div>
-            <div><dt>jeux</dt><dd>serveurs privés</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== Lab & atelier ===== -->
-  <section id="lab" class="section" aria-labelledby="lab-titre">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="lab-titre">Lab &amp; atelier</h2>
-          <p class="muted">Ce que je fabrique quand je ne code pas, ou quand le code sort de l'écran.</p>
-        </div>
-      </div>
-
-      <div class="grid-lab">
-        <div class="card tile">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 17h10M9 13h6M11 9h2"/></svg>
-          <h3>Impression 3D</h3>
-          <p>Pièces sorties de la Creality K2 Plus, fichiers et réglages.</p>
-        </div>
-        <div class="card tile">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-          <h3>Énergie maison</h3>
-          <p>Journal de bord : solaire sans perçage, éolien discret, onduleur hybride.</p>
-        </div>
-        <a class="card tile" href="https://www.twitch.tv/paolodsp">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
-          <h3>Stream VTuber</h3>
-          <p>Avatar sous Warudo, PC portable dédié, PodMic + GoXLR. En live sur Twitch.</p>
-        </a>
-        <div class="card tile">
-          <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M7 12h4M9 10v4M15 11h.01M18 13h.01"/></svg>
-          <h3>Jeu &amp; musique</h3>
-          <p>Mes deux projets créatifs en cours, devlogs à venir.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="assets/cv/CV_Paolo_Dos_Santos_Pinto.pdf" data-sfx="click"><span>Télécharger le CV</span></a>
+          <a class="btn" href="#contact" data-tab-link="contact" data-sfx="click"><span>Me contacter</span></a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===== Défense des animaux ===== -->
-  <section id="animaux" class="section section--alt" aria-labelledby="animaux-titre">
-    <div class="wrap split split--top">
-      <div class="split__main">
-        <p class="kicker">CE QUI ME TIENT À CŒUR</p>
-        <h2 id="animaux-titre">La défense<br>des animaux</h2>
-        <p class="muted">Les animaux ne peuvent pas se défendre eux-mêmes. Quand je vois de la maltraitance, je ne détourne pas le regard : je signale, je documente et je vais jusqu'au bout.</p>
-      </div>
-      <div class="split__aside stack">
-        <div class="card">
-          <h3>Mon engagement</h3>
-          <p>J'ai déjà signalé des cas de maltraitance animale qui ont abouti à des condamnations en justice.</p>
-        </div>
-        <div class="card">
-          <h3>Les associations que je soutiens</h3>
-          <p><a href="https://www.fondationbrigittebardot.fr/">Fondation Brigitte Bardot</a> et <a href="https://www.30millionsdamis.fr/">Fondation 30 Millions d'Amis</a>.</p>
-        </div>
-        <div class="card">
-          <h3>Tu es témoin de maltraitance ?</h3>
-          <p>30 Millions d'Amis explique comment agir et à qui signaler : <a href="https://www.30millionsdamis.fr/article/23476-le-sos-danimaux-en-detresse/">le SOS d'animaux en détresse</a>.</p>
-        </div>
-      </div>
+  <!-- ===================== PROJETS ===================== -->
+  <section class="panel" id="projets" role="tabpanel" aria-labelledby="tab-projets">
+    <header class="panel__head">
+      <h2 class="title" data-decode>Projets</h2>
+      <a class="more" href="https://github.com/PaoloDSP">github.com/PaoloDSP ↗</a>
+    </header>
+
+    <div class="cards">
+      <article class="card">
+        <p class="card__tag">Logiciel · open source</p>
+        <h3><a href="https://github.com/PaoloDSP/PrinterMonitor">Printer Monitor</a></h3>
+        <p>Application de bureau pour surveiller un parc d'imprimantes, née de mon quotidien de technicien sur les moyens d'impression.</p>
+        <ul class="chips"><li>GitHub</li></ul>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Étude de cas · web</p>
+        <h3><a href="https://minefold.fr">Refonte de minefold.fr</a></h3>
+        <p>Le site de l'association Minefold, passé de WordPress à Laravel : WebTV, programmes, événements et billetterie.</p>
+        <ul class="chips"><li>Laravel</li><li>Filament</li><li>nginx</li></ul>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Événements · réseau</p>
+        <h3>Événements Minefold</h3>
+        <p>Organisation d'événements associatifs : logistique, installation et administration du réseau le jour J, résolution des incidents en direct.</p>
+        <ul class="chips"><li>Réseau</li><li>Organisation</li></ul>
+      </article>
     </div>
   </section>
 
-  <!-- ===== Compétences ===== -->
-  <section class="section" aria-labelledby="skills-titre">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="skills-titre">Compétences</h2>
-        <a class="more" href="assets/cv/CV_Paolo_Dos_Santos_Pinto.pdf">Voir le CV →</a>
+  <!-- ===================== INFRA ===================== -->
+  <section class="panel" id="infra" role="tabpanel" aria-labelledby="tab-infra">
+    <header class="panel__head">
+      <div>
+        <h2 class="title" data-decode>Infra</h2>
+        <p class="lead">Des serveurs que j'administre moi-même, du cloud jusqu'au homelab, avec des services sous Docker. Ce site tourne dessus.</p>
       </div>
-      <div class="grid-skills">
-        <div class="skill">
-          <h3>SYSTÈMES &amp; RÉSEAUX</h3>
-          <p>Windows Server, Active Directory, LAN, VLAN, DHCP, DNS, firewall, déploiement de masters</p>
-          <a href="#infra">→ Mon infra</a>
-        </div>
-        <div class="skill">
-          <h3>SUPPORT &amp; MATÉRIEL</h3>
-          <p>Diagnostic et résolution d'incidents, intervention sur le matériel, montage et câblage d'armoires</p>
-          <a href="#projets">→ Printer Monitor</a>
-        </div>
-        <div class="skill">
-          <h3>WEB &amp; LINUX</h3>
-          <p>PHP, Laravel, nginx, Ubuntu Server, Azure</p>
-          <a href="#projets">→ Minefold</a>
-        </div>
-        <div class="skill">
-          <h3>ÉVÉNEMENTS &amp; DIFFUSION</h3>
-          <p>Réseau de LAN, organisation, WebTV et streaming</p>
-          <a href="#projets">→ LAN parties</a>
-        </div>
-        <div class="skill">
-          <h3>MAKER</h3>
-          <p>Impression 3D, couture, prise de son</p>
-          <a href="#lab">→ Lab &amp; atelier</a>
-        </div>
-      </div>
+    </header>
+
+    <div class="cards">
+      <article class="card">
+        <p class="card__tag">Cloud · Azure</p>
+        <h3>VM web</h3>
+        <dl class="spec">
+          <div><dt>rôle</dt><dd>serveurs web</dd></div>
+          <div><dt>os</dt><dd>Ubuntu 22.04</dd></div>
+          <div><dt>stack</dt><dd>nginx + PHP 8.5</dd></div>
+          <div><dt>sites</dt><dd>pdsp.fr · minefold.fr</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Dédié · OVH</p>
+        <h3>Serveur applicatif &amp; WebTV</h3>
+        <dl class="spec">
+          <div><dt>rôle</dt><dd>serveurs communautaires</dd></div>
+          <div><dt>diffusion</dt><dd>WebTV Minefold 24/7</dd></div>
+          <div><dt>outil</dt><dd>ffplayout</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <p class="card__tag">Maison · homelab</p>
+        <h3>2 serveurs + Docker</h3>
+        <dl class="spec">
+          <div><dt>serveur 1</dt><dd>IA locale (Hermes) · en cours</dd></div>
+          <div><dt>serveur 2</dt><dd>WebTV</dd></div>
+          <div><dt>médias</dt><dd>Jellyfin</dd></div>
+          <div><dt>dns</dt><dd>Pi-hole (filtrage pub)</dd></div>
+          <div><dt>autres</dt><dd>serveurs communautaires privés</dd></div>
+        </dl>
+      </article>
     </div>
   </section>
 
-  <!-- ===== Notes ===== -->
-  <section id="notes" class="section section--alt" aria-labelledby="notes-titre">
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <h2 id="notes-titre">Notes</h2>
-          <p class="muted">Retours d'expérience, articles à venir.</p>
-        </div>
+  <!-- ===================== ATELIER ===================== -->
+  <section class="panel" id="lab" role="tabpanel" aria-labelledby="tab-lab">
+    <header class="panel__head">
+      <div>
+        <h2 class="title" data-decode>Atelier</h2>
+        <p class="lead">Ce que je fabrique quand je ne suis pas devant un terminal.</p>
       </div>
-      <ul class="notes">
-        <li>
-          <span class="notes__title">Mise à jour d'urgence : passer un serveur nginx de PHP 8.1 à 8.5 après les failles critiques du 21 octobre 2026</span>
-          <span class="notes__meta">Octobre 2026 · Admin sys</span>
-        </li>
-        <li>
-          <span class="notes__title">Déboucher la buse d'une Creality K2 Plus</span>
-          <span class="notes__meta">Août 2026 · 3D</span>
-        </li>
-        <li>
-          <span class="notes__title">Faire tourner une IA en local sur du matériel grand public</span>
-          <span class="notes__meta">En cours · IA</span>
-        </li>
-      </ul>
+    </header>
+
+    <div class="cards cards--4">
+      <article class="card">
+        <p class="card__tag">Fabrication</p>
+        <h3>Impression 3D</h3>
+        <p>Pièces sorties de la Creality K2 Plus, fichiers et réglages.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Énergie</p>
+        <h3>Énergie maison</h3>
+        <p>Journal de bord : solaire sans perçage, éolien discret, onduleur hybride.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Audio · vidéo</p>
+        <h3><a href="https://www.twitch.tv/paolodsp">Diffusion en direct</a></h3>
+        <p>Avatar animé sous Warudo, PC dédié, micro PodMic et GoXLR.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Création</p>
+        <h3>Musique &amp; développement</h3>
+        <p>Deux projets personnels en cours, carnets de bord à venir.</p>
+      </article>
     </div>
   </section>
 
-  <!-- ===== Contact ===== -->
-  <section id="contact" class="section" aria-labelledby="contact-titre">
-    <div class="wrap contact">
-      <h2 id="contact-titre">Un projet, une LAN,<br>une question ?</h2>
-      <p class="muted">Écris-moi, je réponds en général sous quelques jours.</p>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="mailto:contact@pdsp.fr">contact@pdsp.fr</a>
-        <a class="btn" href="https://github.com/PaoloDSP">GitHub</a>
-        <a class="btn" href="https://www.twitch.tv/paolodsp">Twitch</a>
-        <a class="btn" href="assets/cv/CV_Paolo_Dos_Santos_Pinto.pdf">CV (PDF)</a>
+  <!-- ===================== JOURNAL ===================== -->
+  <section class="panel" id="journal" role="tabpanel" aria-labelledby="tab-journal">
+    <header class="panel__head">
+      <div>
+        <h2 class="title" data-decode>Journal</h2>
+        <p class="lead">Retours d'expérience, articles à venir.</p>
       </div>
+    </header>
+    <ol class="log">
+      <li>
+        <span class="log__date">2026-10</span>
+        <span class="log__title">Mise à jour d'urgence : passer un serveur nginx de PHP 8.1 à 8.5 après les failles critiques du 21 octobre 2026</span>
+        <span class="log__tag">Admin sys</span>
+      </li>
+      <li>
+        <span class="log__date">2026-08</span>
+        <span class="log__title">Déboucher la buse d'une Creality K2 Plus</span>
+        <span class="log__tag">Impression 3D</span>
+      </li>
+      <li>
+        <span class="log__date">En cours</span>
+        <span class="log__title">Faire tourner une IA en local sur du matériel grand public</span>
+        <span class="log__tag">IA</span>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== ENGAGEMENT ===================== -->
+  <section class="panel" id="engagement" role="tabpanel" aria-labelledby="tab-engagement">
+    <header class="panel__head">
+      <div>
+        <h2 class="title" data-decode>La défense des animaux</h2>
+        <p class="lead">Les animaux ne peuvent pas se défendre eux-mêmes. Quand je vois de la maltraitance, je ne détourne pas le regard : je signale, je documente et je vais jusqu'au bout.</p>
+      </div>
+    </header>
+    <div class="cards">
+      <article class="card">
+        <p class="card__tag">Engagement</p>
+        <h3>Mon engagement</h3>
+        <p>J'ai déjà signalé des cas de maltraitance animale qui ont abouti à des condamnations en justice.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Soutien</p>
+        <h3>Les associations que je soutiens</h3>
+        <p><a href="https://www.fondationbrigittebardot.fr/">Fondation Brigitte Bardot</a> et <a href="https://www.30millionsdamis.fr/">Fondation 30 Millions d'Amis</a>.</p>
+      </article>
+      <article class="card">
+        <p class="card__tag">Agir</p>
+        <h3>Tu es témoin de maltraitance ?</h3>
+        <p>30 Millions d'Amis explique comment agir et à qui signaler : <a href="https://www.30millionsdamis.fr/article/23476-le-sos-danimaux-en-detresse/">le SOS d'animaux en détresse</a>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section class="panel" id="contact" role="tabpanel" aria-labelledby="tab-contact">
+    <header class="panel__head">
+      <div>
+        <h2 class="title" data-decode>Contact</h2>
+        <p class="lead">Un projet, une question ? Écris-moi, je réponds en général sous quelques jours.</p>
+      </div>
+    </header>
+    <div class="actions actions--big">
+      <a class="btn btn--primary" href="mailto:contact@pdsp.fr" data-sfx="click"><span>contact@pdsp.fr</span></a>
+      <a class="btn" href="https://github.com/PaoloDSP" data-sfx="click"><span>GitHub</span></a>
+      <a class="btn" href="https://www.twitch.tv/paolodsp" data-sfx="click"><span>Twitch</span></a>
+      <a class="btn" href="assets/cv/CV_Paolo_Dos_Santos_Pinto.pdf" data-sfx="click"><span>CV (PDF)</span></a>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <span>© <span id="annee">2026</span> Paolo · pdsp.fr</span>
-    <nav aria-label="Liens secondaires">
-      <a href="https://minefold.fr">Minefold</a>
-      <a href="https://github.com/PaoloDSP">GitHub</a>
-      <a href="https://www.twitch.tv/paolodsp">Twitch</a>
-    </nav>
-  </div>
+<footer class="foot">
+  <span>© <span id="annee">2026</span> Paolo · pdsp.fr</span>
+  <span class="foot__links"><a href="https://minefold.fr">Minefold</a><a href="https://github.com/PaoloDSP">GitHub</a></span>
+  <span class="foot__note">Sons et musique générés dans le navigateur · coupés par défaut</span>
 </footer>
 
-<script>document.getElementById('annee').textContent = new Date().getFullYear();</script>
+<script src="assets/js/app.js" defer></script>
 </body>
 </html>
