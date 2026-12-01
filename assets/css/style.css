@@ -217,20 +217,12 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 28px 28px 40px; overflow
   background: radial-gradient(closest-side, rgba(79,216,255,.45), rgba(79,216,255,.08) 70%, transparent);
   box-shadow: 0 0 30px rgba(79,216,255,.25);
 }
-.holo__scan {
-  position: absolute; z-index: 3; inset: 0; pointer-events: none;
-  background: linear-gradient(to bottom, transparent 0%, rgba(79,216,255,.16) 48%, rgba(79,216,255,.38) 50%, transparent 52%);
-  background-size: 100% 220%; animation: sweep 4.5s ease-in-out infinite; mix-blend-mode: screen;
-  -webkit-mask-image: url("../img/fullbody.webp"); mask-image: url("../img/fullbody.webp");
-  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
-}
-@keyframes sweep { 0% { background-position: 0 120%; } 100% { background-position: 0 -120%; } }
 /* scintillement holographique de temps en temps */
 .holo__avatar { animation: idle 4.8s ease-in-out infinite, flicker 7s steps(1) infinite; }
 @keyframes flicker { 0%, 93%, 100% { opacity: 1; } 94% { opacity: .55; } 95% { opacity: 1; } 96% { opacity: .7; } }
 .holo:focus-visible { outline-offset: 8px; }
 @media (prefers-reduced-motion: reduce) {
-  .holo, .holo__avatar, .holo__ring, .holo__scan, .fx-grid { animation: none !important; transition: none; transform: none; }
+  .holo, .holo__avatar, .holo__ring, .fx-grid { animation: none !important; transition: none; transform: none; }
 }
 
 .ident { text-align: center; margin-top: 28px; }
