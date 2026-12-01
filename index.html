@@ -17,7 +17,7 @@
 
   <link rel="preload" href="assets/fonts/rajdhani-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/img/fullbody.webp" as="image">
+  <link rel="preload" href="assets/img/avatar3d-poster.webp" as="image">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="icon" href="assets/img/favicon.png" type="image/png">
 </head>
@@ -120,12 +120,14 @@
           <div class="holo__ring" aria-hidden="true"></div>
           <div class="holo__ring holo__ring--2" aria-hidden="true"></div>
           <div class="holo__floor" aria-hidden="true"></div>
-          <img class="holo__avatar" src="assets/img/fullbody.webp" width="520" height="970" alt="Avatar de Paolo en pied : loup brun et blanc aux yeux bleus, long manteau gris, pull moutarde, pantalon noir">
+          <video class="holo__avatar" id="avatar-video" autoplay muted loop playsinline preload="auto" width="540" height="960" poster="assets/img/avatar3d-poster.webp" aria-label="Avatar 3D de Paolo : loup brun et blanc aux yeux bleus, debout, qui respire doucement">
+            <source src="assets/video/avatar3d.webm" type="video/webm">
+          </video>
         </button>
         <div class="ident">
           <p class="ident__name glitch" data-text="PAOLO">PAOLO</p>
           <p class="ident__role">Technicien supérieur systèmes &amp; réseaux</p>
-          <p class="credit">Art : @MelakDX</p>
+          <p class="credit">Modèle 3D : Xavoto</p>
         </div>
       </div>
 
@@ -339,7 +341,7 @@
 <footer class="foot">
   <span>© <span id="annee">2026</span> Paolo · pdsp.fr</span>
   <span class="foot__links"><a href="https://minefold.fr">Minefold</a><a href="https://github.com/PaoloDSP">GitHub</a></span>
-  <span class="foot__note">Sons et musique générés dans le navigateur · coupés par défaut</span>
+  <span class="foot__note">Musique originale « Néon froid » · sons et musique coupés par défaut</span>
 </footer>
 
 <script src="assets/js/app.js" defer></script>
