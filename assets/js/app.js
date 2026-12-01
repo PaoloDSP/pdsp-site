@@ -48,7 +48,7 @@
     on:    function () { blip(660, 0.06, 'square', 0.04); setTimeout(function () { blip(990, 0.08, 'square', 0.04); }, 70); }
   };
 
-  /* ---------- Musique : morceau original « Néon froid », chargé seulement à la demande ---------- */
+  /* ---------- Musique : morceau original « Protocole Nocturne », chargé seulement à la demande ---------- */
   var music = (function () {
     var el = null, fadeT = null;
     function fade(to, done) {
@@ -63,7 +63,7 @@
       start: function () {
         if (!el) {
           el = new Audio();
-          el.src = el.canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/audio/neon_froid.ogg' : 'assets/audio/neon_froid.mp3';
+          el.src = el.canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/audio/protocole_nocturne.ogg' : 'assets/audio/protocole_nocturne.mp3';
           el.loop = true; el.preload = 'auto';
         }
         el.volume = 0;
