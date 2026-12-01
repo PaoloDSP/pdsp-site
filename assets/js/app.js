@@ -48,75 +48,29 @@
     on:    function () { blip(660, 0.06, 'square', 0.04); setTimeout(function () { blip(990, 0.08, 'square', 0.04); }, 70); }
   };
 
-  /* ---------- Musique : boucle synthwave sombre générée à la volée ---------- */
+  /* ---------- Musique : morceau original « Néon froid », chargé seulement à la demande ---------- */
   var music = (function () {
-    var bus, timer = null, step = 0, nextTime = 0;
-    var BPM = 96, STEP = 60 / BPM / 4;               // doubles-croches
-    // Progression La m – Fa – Do – Sol (fréquences des basses)
-    var bass = [55.00, 43.65, 65.41, 49.00];
-    var chords = [[220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 261.63, 329.63], [196.00, 246.94, 293.66]];
-    var arp = [0, 1, 2, 1, 2, 0, 1, 2];
-
-    function noiseBuffer() {
-      var b = ctx.createBuffer(1, ctx.sampleRate * 0.2, ctx.sampleRate), d = b.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      return b;
-    }
-    var nb = null;
-
-    function voice(freq, t, dur, type, vol, cutoff, dest) {
-      var o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = type; o.frequency.value = freq;
-      f.type = 'lowpass'; f.frequency.value = cutoff; f.Q.value = 6;
-      g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(f); f.connect(g); g.connect(dest);
-      o.start(t); o.stop(t + dur + 0.05);
-    }
-    function hat(t, vol) {
-      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      s.buffer = nb; f.type = 'highpass'; f.frequency.value = 7000;
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-      s.connect(f); f.connect(g); g.connect(bus); s.start(t); s.stop(t + 0.06);
-    }
-    function kick(t) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.25);
-      g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.32);
-    }
-    function schedule() {
-      while (nextTime < ctx.currentTime + 0.15) {
-        var bar = Math.floor(step / 16) % 4, s = step % 16, t = nextTime;
-        var sweep = 500 + 400 * Math.sin(step / 40);
-        if (s % 2 === 0) voice(bass[bar], t, STEP * 1.8, 'sawtooth', 0.16, sweep, bus);
-        if (s % 4 === 0) kick(t);
-        if (s % 4 === 2) hat(t, 0.05);
-        if (s % 2 === 1) hat(t, 0.02);
-        if (s % 2 === 0) voice(chords[bar][arp[(s / 2) % 8] % 3] * 2, t, STEP * 1.5, 'square', 0.035, 2400, bus);
-        if (s === 0) chords[bar].forEach(function (fr) {
-          voice(fr, t, STEP * 16, 'sawtooth', 0.03, 900, bus);
-          voice(fr * 1.006, t, STEP * 16, 'sawtooth', 0.03, 900, bus);
-        });
-        nextTime += STEP; step++;
-      }
+    var el = null, fadeT = null;
+    function fade(to, done) {
+      clearInterval(fadeT);
+      fadeT = setInterval(function () {
+        var v = el.volume + (to > el.volume ? 0.04 : -0.04);
+        if ((to > el.volume && v >= to) || (to <= el.volume && v <= to)) { el.volume = to; clearInterval(fadeT); if (done) done(); }
+        else el.volume = Math.max(0, Math.min(1, v));
+      }, 60);
     }
     return {
       start: function () {
-        if (!ensureCtx() || timer) return;
-        nb = nb || noiseBuffer();
-        bus = ctx.createGain(); bus.gain.value = 0.0001; bus.connect(master);
-        bus.gain.exponentialRampToValueAtTime(0.35, ctx.currentTime + 1.5);
-        step = 0; nextTime = ctx.currentTime + 0.05;
-        timer = setInterval(schedule, 40); schedule();
+        if (!el) {
+          el = new Audio();
+          el.src = el.canPlayType('audio/ogg; codecs="vorbis"') ? 'assets/audio/neon_froid.ogg' : 'assets/audio/neon_froid.mp3';
+          el.loop = true; el.preload = 'auto';
+        }
+        el.volume = 0;
+        var p = el.play(); if (p && p.catch) p.catch(function () { musicOn = false; syncButtons(); });
+        fade(0.45);
       },
-      stop: function () {
-        if (!timer) return;
-        clearInterval(timer); timer = null;
-        var b = bus; b.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.2);
-        setTimeout(function () { b.disconnect(); }, 1200);
-      }
+      stop: function () { if (el) fade(0, function () { el.pause(); }); }
     };
   })();
 
@@ -230,6 +184,20 @@
      AVATAR : suit la souris, saute au clic
      ==================================================================== */
   var holo = document.getElementById('holo');
+  var vid = document.getElementById('avatar-video');
+  if (vid) {
+    // Safari ne gère pas la transparence des vidéos WebM : on bascule sur une image animée
+    var isSafari = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+    if (isSafari || !vid.canPlayType('video/webm; codecs="vp9"')) {
+      var img = new Image();
+      img.className = 'holo__avatar'; img.width = 540; img.height = 960;
+      img.alt = vid.getAttribute('aria-label');
+      img.src = reduceMotion ? 'assets/img/avatar3d-poster.webp' : 'assets/img/avatar3d-anim.webp';
+      vid.replaceWith(img);
+    } else if (reduceMotion) {
+      vid.removeAttribute('autoplay'); vid.pause();
+    }
+  }
   if (holo && !reduceMotion) {
     window.addEventListener('pointermove', function (e) {
       var r = holo.getBoundingClientRect();
