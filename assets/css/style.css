@@ -337,3 +337,5 @@ main { max-width: var(--wrap); margin: 0 auto; padding: 28px 28px 40px; overflow
   .hud, main, .foot { padding-left: 16px; padding-right: 16px; }
   .tabs a { padding: 12px 12px 14px; font-size: 15px; }
 }
+.credit a { color: var(--faint); }
+.credit a:hover { color: var(--cyan); }
