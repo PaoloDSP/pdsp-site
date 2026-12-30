@@ -23,10 +23,10 @@ Pour remplacer un cadre « [Capture...] » par une image :
 
 ```bash
 # depuis ton PC
-rsync -avz --delete ./ utilisateur@serveur:/var/www/pdsp.fr/
+rsync -avz --delete ./ utilisateur@serveur:/var/www/pdsp/
 
 # sur le serveur
-sudo chown -R www-data:www-data /var/www/pdsp.fr
+sudo chown -R www-data:www-data /var/www/pdsp
 ```
 
 Bloc nginx (à adapter au chemin et aux certificats que tu utilises déjà) :
@@ -35,7 +35,7 @@ Bloc nginx (à adapter au chemin et aux certificats que tu utilises déjà) :
 server {
     listen 443 ssl http2;
     server_name pdsp.fr www.pdsp.fr;
-    root /var/www/pdsp.fr;
+    root /var/www/pdsp;
     index index.html;
 
     # ssl_certificate / ssl_certificate_key : garder tes lignes actuelles (certbot)
