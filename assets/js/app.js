@@ -192,7 +192,7 @@
       var img = new Image();
       img.className = 'holo__avatar'; img.width = 540; img.height = 960;
       img.alt = vid.getAttribute('aria-label');
-      img.src = reduceMotion ? 'assets/img/avatar-cp2-poster.webp' : 'assets/img/avatar-cp2-anim.webp';
+      img.src = reduceMotion ? 'assets/img/avatar-cp3-poster.webp' : 'assets/img/avatar-cp3-anim.webp';
       vid.replaceWith(img);
     } else if (reduceMotion) {
       vid.removeAttribute('autoplay'); vid.pause();
